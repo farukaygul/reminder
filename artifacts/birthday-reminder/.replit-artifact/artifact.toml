@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Birthday Reminder"
+version = "1.0.0"
+id = "artifacts/birthday-reminder"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+localPort = 19464
+name = "expo"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/birthday-reminder run dev"
+
+[services.env]
+PORT = "19464"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/birthday-reminder", "run", "build"]
+run = ["pnpm", "--filter", "@workspace/birthday-reminder", "run", "serve"]
